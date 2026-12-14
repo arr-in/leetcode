@@ -12,21 +12,21 @@
  */
 var zigzagLevelOrder = function(root) {
     if(!root) return [];
-    let result = [];
+    let res = [];
     let queue = [root];
-    while(queue.length > 0){
-        let levelsize = queue.length;
-        let level = [];
-        for(let i = 0 ; i < levelsize ; i++){
-            let current = queue.shift();
-            level.push(current.val);
-            if(current.left) queue.push(current.left);
-            if(current.right) queue.push(current.right);
+    while(queue.length){
+        const size = queue.length;
+        const level = [];
+        for(let i = 0 ; i < size ; i++){
+            let node = queue.shift();
+            level.push(node.val);
+            if(node.left) queue.push(node.left);
+            if(node.right) queue.push(node.right);
         }
-        if(result.length % 2 === 1){
-            level.reverse();
+        if(res.length % 2 == 1){
+            level.reverse()
         }
-        result.push(level);
+        res.push(level)
     }
-    return result;
+    return res;
 };
