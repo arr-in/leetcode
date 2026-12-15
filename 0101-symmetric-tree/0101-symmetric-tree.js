@@ -11,31 +11,11 @@
  * @return {boolean}
  */
 var isSymmetric = function(root) {
-    invert(root.right);
-    if(isSame(root.left , root.right)) return true;
-    return false;
-
+    if(!root) return true;
+    function isMirror(t1, t2){
+        if(!t1 && !t2) return true;
+        if(!t1 || !t2) return false;
+        return t1.val === t2.val && isMirror(t1.left, t2.right) && isMirror(t1.right, t2.left);
+    }
+    return isMirror(root.left, root.right)
 };
-function invert(root){
-    if(!root){
-        return;
-    }
-    let temp = root.left;
-    root.left = root.right;
-    root.right = temp;
-    invert(root.left);
-    invert(root.right);
-}
-function isSame(p , q){
-    if(!p && !q){
-        return true;
-    }
-    if(!p || !q){
-        return false;
-    }
-
-    if(p.val != q.val){
-        return false;
-    }
-    return isSame(p.left , q.left) && isSame(p.right , q.right);
-}
