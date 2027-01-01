@@ -11,15 +11,13 @@
  * @return {boolean}
  */
 var isBalanced = function(root) {
-    function dfs(root){
-        if(!root){
-            return 0;
-        }
-        return 1 + Math.max(dfs(root.left) , dfs(root.right));
+    function depth(root){
+        if(!root) return 0;
+        return 1 + Math.max(depth(root.left) , depth(root.right));
     }
     if(!root) return true;
-    let lefttree = dfs(root.left);
-    let righttree = dfs(root.right);
-    if(Math.abs(lefttree - righttree) > 1) return false;
+    let leftsubtree = depth(root.left);
+    let rightsubtree = depth(root.right);
+    if((Math.abs(leftsubtree - rightsubtree)) > 1) return false;
     return isBalanced(root.left) && isBalanced(root.right);
 };
